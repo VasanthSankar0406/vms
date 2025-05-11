@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMS - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="general.css">
+    <link rel="stylesheet" href="button.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <span class="logo-text">Visitor Management System</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html">⚪ Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="new-visitor.html">+ New Visitor</a>
+                </li>
+                <li class="nav-item">
+                    <a href="manage-visitor.html">📋 Manage Visitor</a>
+                    
+                </li>
+
+                <li class="nav-item">
+                    <a href="visitor_status.html">⏳ Visitor Status</a>
+                    
+                </li>
+
+
+                <li class="nav-item">
+                    <a href="#" onclick="logout()">⏻ Logout</a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="content">
+            <div class="header">
+                <button class="menu-toggle">☰</button>
+                <div class="user-profile">
+                    <img src="Sample_User_Icon.png" alt="User">
+                </div>
+            </div>
+            
+            <!-- Dashboard Page -->
+            <div class="page">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="stats-container">
+                    <!-- JS inserts stats here -->
+                </div>
+
+                <div class="rmyecent-container"style="margin-bottom: 40px;">
+                    <h2 class="page-title">Recent Visitors</h2>
+                    <div class="recent-table" style="margin-top: 23px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="index.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>

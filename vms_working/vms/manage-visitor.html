@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMS - Manage Visitor</title>
+    <link rel="stylesheet" href="manage-visitor.css">
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="general.css">
+    <link rel="stylesheet" href="button.css">
+</head>
+<body>
+
+    <div class="alert">
+        <div class="display">
+            <div class="question">
+                <p>Are you want to delete this visitor?</p>
+                <div class="btn-group">
+                    <button class="btn btn-yes">Yes</button>
+                    <button class="btn btn-no">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <span class="logo-text">Visitor Management System</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html">⚪ Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="new-visitor.html">+ New Visitor</a>
+                </li>
+                <li class="nav-item">
+                    <a href="manage-visitor.html">📋 Manage Visitor</a>
+                </li>
+                <li class="nav-item">
+                    <a href="visitor_status.html">⏳ Visitor Status</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="logout()">⏻ Logout</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="header">
+                <button class="menu-toggle">☰</button>
+                <div class="user-profile">
+                    <img src="Sample_User_Icon.png" alt="User">
+                </div>
+            </div>
+
+            <!-- Manage Visitor Page -->
+            <div class="page">
+                <h1 class="page-title">Manage Visitor</h1>
+                <div class="breadcrumb">
+                    <a href="manage-visitor.html">Manage Visitor</a>
+                </div>
+                <div class="form-section">
+                    <h3>Find Between Dates</h3>
+                    <form id="filter-form" action="#" method="get">
+                        <div class="date-range">
+                            <div class="date-group">
+                                <label for="from-date">From Date</label>
+                                <input type="date" class="form-control" id="from-date" name="from-date">
+                            </div>
+                            <div class="date-group">
+                                <label for="to-date">To Date</label>
+                                <input type="date" class="form-control" id="to-date" name="to-date">
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-primary">Filter</button>
+                            <button type="button" id="reset-filter" class="btn">Reset</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="manage-visitor.js"></script>
+    <script src="logout.js"></script>
+    
+</body>
+</html>

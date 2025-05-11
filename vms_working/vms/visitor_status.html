@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - Visitor Management System</title>
+  <link rel="stylesheet" href="general.css"/>
+  <link rel="stylesheet" href="manage-visitor.css"/>
+  <style>
+    .status-icon {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .status-icon.visited {
+      color: green;
+    }
+
+    .status-icon.rejected {
+      color: red;
+    }
+    
+    .status-waiting {
+      color: orange;
+      font-weight: bold;
+    }
+    
+    .status-visited {
+      color: green;
+      font-weight: bold;
+    }
+    
+    .status-rejected {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="sidebar">
+    <div class="logo"><span class="logo-text">Visitor Management System</span></div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="index.html">⚪ Dashboard</a></li>
+      <li class="nav-item"><a href="new-visitor.html">+ New Visitor</a></li>
+      <li class="nav-item"><a href="manage-visitor.html">📋 Manage Visitor</a></li>
+      <li class="nav-item"><a href="visitor_status.html">⏳ Visitor Status</a></li>
+      <li class="nav-item"><a href="#" id="logoutBtn">⏻ Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="header">
+      <button class="menu-toggle">☰</button>
+      <div class="user-profile">
+        <img src="Sample_User_Icon.png" alt="User"/>
+      </div>
+    </div>
+
+    <h1 class="page-title">Visitor Status (Admin View)</h1>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Meeting Person</th>
+          <th>Visit Date</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+        </thead>
+        <tbody id="visitorTableBody">
+        <!-- Visitors will be loaded here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Sidebar toggle
+  document.querySelector('.menu-toggle').addEventListener('click', function () {
+    const sidebar = document.querySelector('.sidebar');
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Highlight active sidebar link
+  const currentPage = window.location.pathname.split('/').pop();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const link = item.querySelector('a');
+    item.classList.remove('active');
+    if (link.getAttribute('href') === currentPage) {
+      item.classList.add('active');
+    }
+  });
+
+  // Check if user is logged in and is an admin
+  const user = JSON.parse(sessionStorage.getItem('user'));
+  if (!user || user.role !== 'ADMIN') {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    sessionStorage.removeItem('user');
+    window.location.href = 'login.html';
+  });
+
+  loadVisitors();
+
+  function loadVisitors() {
+    fetch('http://localhost:8080/visitor/manage-visitors')
+      .then(response => response.json())
+      .then(visitors => displayVisitors(visitors))
+      .catch(error => console.error('Error loading visitors:', error));
+  }
+
+  function displayVisitors(visitors) {
+    const tableBody = document.getElementById('visitorTableBody');
+    tableBody.innerHTML = '';
+
+    visitors.forEach(visitor => {
+      const row = document.createElement('tr');
+      
+      // Determine the status display
+      let statusDisplay = '';
+      if (!visitor.status || visitor.status === 'WAITING') {
+        statusDisplay = '<span class="status-waiting">WAITING</span>';
+      } else if (visitor.status === 'VISITED') {
+        statusDisplay = '<span class="status-visited">VISITED ✔️</span>';
+      } else if (visitor.status === 'REJECTED') {
+        statusDisplay = '<span class="status-rejected">REJECTED ❌</span>';
+      }
+
+      row.innerHTML = `
+        <td>${visitor.id}</td>
+        <td>${visitor.name}</td>
+        <td>${visitor.email}</td>
+        <td>${visitor.phone}</td>
+        <td>${visitor.meetingPerson}</td>
+        <td>${visitor.date}</td>
+        <td>${visitor.role}</td>
+        <td>${statusDisplay}</td>
+      `;
+
+      tableBody.appendChild(row);
+    });
+  }
+});
+</script>
+</body>
+</html>

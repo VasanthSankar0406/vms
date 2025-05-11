@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Visitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="button.css">
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="general.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <span class="logo-text">Visitor Management System</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html">⚪ Dashboard</a></li>
+                <li class="nav-item"><a href="new-visitor.html">+ New Visitor</a></li>
+                <li class="nav-item"><a href="manage-visitor.html">📋 Manage Visitor</a></li>
+                <li class="nav-item"><a href="#">⏻ Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="header">
+                <button class="menu-toggle">☰</button>
+                <div class="user-profile">
+                    <img src="Sample_User_Icon.png" alt="User">
+                </div>
+            </div>
+
+            <!-- Edit Visitor Form -->
+            <div class="page">
+                <h1 class="page-title">Edit Visitor</h1>
+                <div class="breadcrumb">
+                    <a href="manage-visitor.html">Manage Visitor</a> > Edit Visitor
+                </div>
+
+                <div class="form-section">
+                    <h3>Edit Visitor Details</h3>
+                    <form id="edit-visitor-form">
+                        <input type="hidden" id="visitor-id" name="id">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required pattern="[0-9]{10}" title="Enter a 10-digit phone number">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="edit-visitor.js"></script>
+    <script src="manage-visitor.js"></script>
+    <script src="new-visitor.js"></script>
+</body>
+</html>

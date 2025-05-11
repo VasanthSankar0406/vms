@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Host Dashboard - Visitor Management System</title>
+  <link rel="stylesheet" href="general.css"/>
+  <link rel="stylesheet" href="manage-visitor.css"/>
+  <link rel="stylesheet" href="host-visitor-status.css">
+</head>
+<body>
+<div class="container">
+  <div class="sidebar">
+    <div class="logo"><span class="logo-text">Visitor Management System</span></div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="host-dashboard.html">⚪ Dashboard</a></li>
+      <li class="nav-item"><a href="host-visitor-status.html">⏳ Visitor Status</a></li>
+      <li class="nav-item">
+        <a href="#" onclick="logout()">⏻ Logout</a>
+    </li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="header">
+      <button class="menu-toggle">☰</button>
+      <div class="user-profile">
+        <img src="Sample_User_Icon.png" alt="User"/>
+
+      </div>
+    </div>
+
+    <h1 class="page-title">Visitor Status (Host View)</h1>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+
+    <div class="filter-controls">
+      <div class="filter-title">View Options:</div>
+      <div class="filter-options">
+        <button class="filter-btn active" id="filterAll">All Visitors</button>
+        <button class="filter-btn" id="filterWaiting">Waiting Only</button>
+    
+      </div>
+    </div>
+
+    <div class="loading" id="loadingIndicator">
+      <div class="loading-spinner"></div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Visit Date</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Meeting With</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="visitorTableBody">
+        <!-- Visitors will be loaded here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Debug Info - Visible in development mode only -->
+    <div id="debugInfo" class="debug-info"></div>
+  </div>
+</div>
+
+<!-- Visitor Details Modal -->
+<div id="visitorDetailModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <div class="visitor-details">
+      <h2>Visitor Details</h2>
+      <div class="visitor-info" id="visitorInfo">
+        <!-- Visitor details will be loaded here -->
+      </div>
+      <div class="action-buttons" id="modalActionButtons">
+        <!-- Action buttons will be added here based on visitor status -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="host-visitor-status.js"></script>
+<script src="logout.js"></script>
+</body>
+</html>

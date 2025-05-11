@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMS - Add New Visitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="form.css">
+    <link rel="stylesheet" href="general.css">
+    <link rel="stylesheet" href="button.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <span class="logo-text">Visitor Management System</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html">⚪ Dashboard</a>
+                </li>
+                <li class="nav-item active">
+                    <a href="new-visitor.html">+ New Visitor</a>
+                </li>
+                <li class="nav-item">
+                    <a href="manage-visitor.html">📋 Manage Visitor</a>
+                </li>
+                <li class="nav-item">
+                    <a href="visitor_status.html">⏳ Visitor Status</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="logout()">⏻ Logout</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="header">
+                <button class="menu-toggle">☰</button>
+                <div class="user-profile">
+                    <img src="Sample_User_Icon.png" alt="User">
+                </div>
+            </div>
+
+            <!-- Add New Visitor Page -->
+            <div class="page">
+                <h1 class="page-title">Add New Visitor</h1>
+                <div class="breadcrumb">
+                    <a href="new-visitor.html">New Visitor</a>
+                </div>
+                <div class="form-section">
+                    <form id="add-visitor-form">
+                        <div class="form-group">
+                            <label for="fullname">Fullname</label>
+                            <input type="text" class="form-control" id="fullname" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea class="form-control" id="address" name="address" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="meeting-with">Meeting With</label>
+                            <select class="form-control" id="meeting-with" name="meeting-with" required>
+                                <option value="">Select</option>
+                                <option value="HOD">HOD</option>
+                                <option value="PRINCIPAL">Principal</option>
+                                <option value="DEAN">Dean</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <select class="form-control" id="role" name="role" required>
+                                <option value="">Select</option>
+                                <option value="ALUMNNI">Alumni</option>
+                                <option value="PARENT">Parent</option>
+                                <option value="STUDENT">Student</option>
+                                <option value="OTHERS">Others</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <p class="submitted" style="color: green; margin-top: 10px;"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="new-visitor.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>
